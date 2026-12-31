@@ -24,21 +24,11 @@ jobs:
           python-version: '3.11'
 
       - name: Create Desktop Launcher
-        shell: pwsh
-        run: |
-          $code = @(
-            "import sys, os",
-            "def resolve_path(p): return os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(__file__)), p)",
-            "if __name__ == '__main__':",
-            "    sys.argv = ['streamlit', 'run', resolve_path('app.py'), '--global.developmentMode=false']",
-            "    from streamlit.web import cli as stcli",
-            "    sys.exit(stcli.main())"
-          )
-          $code | Set-Content -Path run_desktop.py -Encoding UTF8
+        run: python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p): return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
 
       - name: Install and Build EXE
         run: |
-          pip install -r requirements.txt pyinstaller
+          pip install streamlit pyinstaller
           pyinstaller --onefile --name RecursionPatterns-Windows --add-data "app.py;." --collect-all streamlit --copy-metadata streamlit run_desktop.py
 
       - name: Upload Windows EXE
@@ -59,20 +49,11 @@ jobs:
           python-version: '3.11'
 
       - name: Create Desktop Launcher
-        run: |
-          cat << 'EOF' > run_desktop.py
-          import sys, os
-          def resolve_path(p):
-              return os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(__file__)), p)
-          if __name__ == '__main__':
-              sys.argv = ['streamlit', 'run', resolve_path('app.py'), '--global.developmentMode=false']
-              from streamlit.web import cli as stcli
-              sys.exit(stcli.main())
-          EOF
+        run: python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p): return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
 
       - name: Install and Build Linux Binary
         run: |
-          pip install -r requirements.txt pyinstaller
+          pip install streamlit pyinstaller
           pyinstaller --onefile --name RecursionPatterns-Linux --add-data "app.py:." --collect-all streamlit --copy-metadata streamlit run_desktop.py
 
       - name: Upload Linux Binary
@@ -93,20 +74,11 @@ jobs:
           python-version: '3.11'
 
       - name: Create Desktop Launcher
-        run: |
-          cat << 'EOF' > run_desktop.py
-          import sys, os
-          def resolve_path(p):
-              return os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(__file__)), p)
-          if __name__ == '__main__':
-              sys.argv = ['streamlit', 'run', resolve_path('app.py'), '--global.developmentMode=false']
-              from streamlit.web import cli as stcli
-              sys.exit(stcli.main())
-          EOF
+        run: python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p): return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
 
       - name: Install and Build macOS App
         run: |
-          pip install -r requirements.txt pyinstaller
+          pip install streamlit pyinstaller
           pyinstaller --onedir --windowed --name RecursionPatterns-macOS --add-data "app.py:." --collect-all streamlit --copy-metadata streamlit run_desktop.py
           cd dist && zip -qr RecursionPatterns-macOS.zip RecursionPatterns-macOS.app
 
