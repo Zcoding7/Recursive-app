@@ -23,10 +23,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Create Desktop Launcher
-        run: |
-          python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p):\n    return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
-
       - name: Install and Build EXE
         run: |
           pip install streamlit pyinstaller
@@ -49,10 +45,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Create Desktop Launcher
-        run: |
-          python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p):\n    return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
-
       - name: Install and Build Linux Binary
         run: |
           pip install streamlit pyinstaller
@@ -74,10 +66,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Create Desktop Launcher
-        run: |
-          python -c "open('run_desktop.py', 'w').write('import sys, os\ndef resolve_path(p):\n    return os.path.join(getattr(sys, \"_MEIPASS\", os.path.dirname(__file__)), p)\nif __name__ == \"__main__\":\n    sys.argv = [\"streamlit\", \"run\", resolve_path(\"app.py\"), \"--global.developmentMode=false\"]\n    from streamlit.web import cli as stcli\n    sys.exit(stcli.main())\n')"
 
       - name: Install and Build macOS App
         run: |
